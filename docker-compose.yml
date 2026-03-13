@@ -1,0 +1,7 @@
+﻿services:
+  taskservice:
+    build:
+      context: .
+      dockerfile: TaskService/Dockerfile
+    ports:
+      - "8080:8080"

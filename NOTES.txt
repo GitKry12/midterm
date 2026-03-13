@@ -1,0 +1,7 @@
+﻿Block 3 - Integration Pattern Note
+
+If we add a NotificationService that must send an email when OnTaskCompleted fires, I would choose an asynchronous integration pattern.
+Reason: task completion should not be blocked by email delivery latency or failures, and async messaging gives better resilience and
+scalability. The Task Service can publish a "TaskCompleted" event to a message broker (e.g., RabbitMQ or Azure Service Bus), and the
+NotificationService can consume it and send the email. A synchronous HTTP/REST call would tightly couple the services and increase the
+risk of timeouts or cascading failures.
